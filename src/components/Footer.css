@@ -1,7 +1,7 @@
 .site-footer {
-  border-top: 1px solid var(--border-subtle);
-  background: var(--bg-panel);
-  padding-block: 2rem;
+  border-top: 1px solid var(--border-strong);
+  background: var(--bg-surface-alt);
+  padding-block: 2.25rem;
 }
 
 .footer-inner {
@@ -9,7 +9,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
+  gap: 1.25rem 2rem;
 }
 
 .footer-brand {
@@ -29,16 +29,17 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .footer-link {
   font-size: 0.84rem;
+  font-weight: 550;
   color: var(--text-secondary);
   text-decoration: none;
-  transition: color 160ms ease;
+  transition: color 150ms ease;
 }
 
 .footer-link:hover {
-  color: var(--text-primary);
+  color: var(--accent-cobalt);
 }

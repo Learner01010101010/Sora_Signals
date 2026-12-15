@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 
-export type ThemeMode = 'dark' | 'light';
+export type ThemeMode = 'light' | 'dark';
 
-const STORAGE_KEY = 'sora-theme';
+const STORAGE_KEY = 'sora-theme-v2';
 
 function readInitialTheme(): ThemeMode {
-  if (typeof document === 'undefined') return 'dark';
+  if (typeof document === 'undefined') return 'light';
   const attr = document.documentElement.dataset.theme;
   if (attr === 'light' || attr === 'dark') return attr;
   try {
@@ -14,7 +14,7 @@ function readInitialTheme(): ThemeMode {
   } catch {
     // Ignore storage access errors in restricted browsing contexts.
   }
-  return 'dark';
+  return 'light';
 }
 
 function applyThemeToDocument(theme: ThemeMode): void {
@@ -49,7 +49,7 @@ export function useTheme() {
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   return { theme, toggleTheme };

@@ -1,0 +1,115 @@
+.workflow-section {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.workflow-header {
+  max-width: 680px;
+  margin-bottom: 2.75rem;
+}
+
+.workflow-rail {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+@media (min-width: 860px) {
+  .workflow-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.workflow-stage {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.workflow-stage:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 860px) {
+  .workflow-stage {
+    padding: 2.25rem 2rem 2.25rem 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .workflow-stage:nth-child(2) {
+    padding-inline: 2rem;
+  }
+
+  .workflow-stage:last-child {
+    padding: 2.25rem 0 2.25rem 2rem;
+    border-right: 0;
+  }
+}
+
+.workflow-numeral {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.65rem;
+  line-height: 1;
+  color: var(--accent-cobalt);
+}
+
+.workflow-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.workflow-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.workflow-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.workflow-bullets {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.workflow-bullets li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.workflow-bullets li::before {
+  content: '—';
+  color: var(--accent-cobalt);
+  font-weight: 700;
+}
+
+.workflow-formula {
+  margin-top: auto;
+  padding: 0.65rem 0.8rem;
+  border-left: 2px solid var(--accent-cobalt);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}

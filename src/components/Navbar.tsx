@@ -11,7 +11,10 @@ interface NavItem {
 const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Overview', href: '#overview' },
   { label: 'Spread Preview', href: '#dashboard-preview' },
-  { label: 'Fee Engine', href: '#methodology' },
+  { label: 'Scanner', href: '#scanner' },
+  { label: 'Calculator', href: '#calculator' },
+  { label: 'Workflow', href: '#workflow' },
+  { label: 'Capabilities', href: '#features' },
 ];
 
 interface NavbarProps {
@@ -48,7 +51,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   };
 
   const themeActionLabel =
-    theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
 
   return (
     <header className="site-header">
@@ -57,7 +60,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           <span className="brand-wordmark">
             Sora<span className="brand-wordmark-accent">Signals</span>
           </span>
-          <span className="brand-tag">Spread Intel</span>
+          <span className="brand-edition">Spread Desk</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
@@ -76,14 +79,14 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             aria-label={themeActionLabel}
             title={themeActionLabel}
           >
-            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+            {theme === 'light' ? <MoonIcon /> : <SunIcon />}
             <span className="theme-toggle-label">
-              {theme === 'dark' ? 'Light' : 'Dark'}
+              {theme === 'light' ? 'Dark' : 'Ivory'}
             </span>
           </button>
 
-          <a className="header-cta" href="#dashboard-preview">
-            <span>Live Preview</span>
+          <a className="header-cta" href="#scanner">
+            <span>Open Scanner</span>
             <ArrowRightIcon />
           </a>
 
@@ -150,20 +153,24 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             <button
               type="button"
               className="theme-toggle"
-              style={{ width: '100%', justifyContent: 'space-between', paddingInline: '1rem' }}
+              style={{
+                width: '100%',
+                justifyContent: 'space-between',
+                paddingInline: '0.9rem',
+              }}
               onClick={onToggleTheme}
               aria-label={themeActionLabel}
             >
-              <span>{theme === 'dark' ? 'Theme: Midnight Dark' : 'Theme: Slate Light'}</span>
-              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              <span>{theme === 'light' ? 'Theme: Warm Ivory' : 'Theme: Editorial Dark'}</span>
+              {theme === 'light' ? <MoonIcon /> : <SunIcon />}
             </button>
 
             <a
               className="mobile-drawer-cta"
-              href="#dashboard-preview"
+              href="#scanner"
               onClick={closeDrawer}
             >
-              <span>Inspect Demo Dashboard</span>
+              <span>Open Opportunity Scanner</span>
               <ArrowRightIcon />
             </a>
           </div>

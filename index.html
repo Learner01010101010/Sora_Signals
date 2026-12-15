@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
     <meta
       name="description"
-      content="SoraSignals — Cross-venue crypto arbitrage intelligence across CEXs and DEXs. See gross spreads, full fee friction, and estimated net profit."
+      content="SoraSignals — Cross-venue crypto arbitrage intelligence across CEXs and DEXs. See gross spreads, full fee friction, liquidity depth, and estimated net profit."
     />
     <title>SoraSignals — See the spread. Know the real profit.</title>
     <script>
       (() => {
         try {
-          const saved = localStorage.getItem('sora-theme');
-          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          const saved = localStorage.getItem('sora-theme-v2');
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'light';
           document.documentElement.dataset.theme = theme;
           const meta = document.querySelector('meta[name="color-scheme"]');
           if (meta) meta.setAttribute('content', theme);
         } catch {
-          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.theme = 'light';
         }
       })();
     </script>

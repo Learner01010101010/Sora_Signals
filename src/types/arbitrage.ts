@@ -49,3 +49,64 @@ export interface ComputedRoute {
   netSpreadBps: number;
   netSpreadPct: number;
 }
+
+export type RouteDirectionType = 'CEX->DEX' | 'DEX->CEX' | 'CEX->CEX' | 'DEX->DEX';
+
+export interface OrderBookDepthLevel {
+  price: number;
+  sizeUsd: number;
+  cumulativeUsd: number;
+}
+
+export interface DemoOpportunity {
+  id: string;
+  pair: string;
+  baseAsset: string;
+  priceDecimals: number;
+  buyVenue: string;
+  buyType: VenueType;
+  sellVenue: string;
+  sellType: VenueType;
+  direction: RouteDirectionType;
+  settlementRail: string;
+  buyPrice: number;
+  sellPrice: number;
+  buyFeeBps: number;
+  sellFeeBps: number;
+  gasUsd: number;
+  slippageBps: number;
+  referenceNotionalUsd: number;
+  liquidityDepthUsd: number;
+  volume24hUsd: number;
+  executionTier: 'Deep' | 'Balanced' | 'Thin';
+  updatedAgo: string;
+  buyDepthLevels: readonly OrderBookDepthLevel[];
+  sellDepthLevels: readonly OrderBookDepthLevel[];
+}
+
+export interface CalculatorInput {
+  investmentUsd: number;
+  buyPrice: number;
+  sellPrice: number;
+  buyFeeBps: number;
+  sellFeeBps: number;
+  gasUsd: number;
+  slippageBps: number;
+}
+
+export interface CalculatorResult {
+  grossSpreadPct: number;
+  grossSpreadBps: number;
+  grossProfitUsd: number;
+  buyFeeUsd: number;
+  sellFeeUsd: number;
+  venueFeesUsd: number;
+  slippageUsd: number;
+  gasUsd: number;
+  totalCostsUsd: number;
+  totalCostsBps: number;
+  netProfitUsd: number;
+  netSpreadPct: number;
+  netSpreadBps: number;
+  breakEvenCapitalUsd: number | null;
+}

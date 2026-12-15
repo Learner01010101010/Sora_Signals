@@ -45,7 +45,6 @@ export function DashboardPreview() {
 
   const isPositiveNet = activeRoute.netProfitUsd > 0;
 
-  // Normalize waterfall bar widths relative to max(grossSpreadBps, totalFrictionBps)
   const scaleDenominator = Math.max(
     activeRoute.grossSpreadBps,
     activeRoute.totalFrictionBps,
@@ -67,17 +66,31 @@ export function DashboardPreview() {
     >
       <div className="container">
         <div
-          className={`preview-shell reveal ${isVisible ? 'is-visible' : ''}`}
+          className={`preview-section-header reveal ${isVisible ? 'is-visible' : ''}`}
         >
-          {/* Top control strip with unmistakable DEMO DATA indicator */}
+          <div>
+            <span className="editorial-kicker">Interactive Spread Desk</span>
+            <h2 id="preview-heading" className="editorial-heading">
+              Gross spread vs. true net execution.
+            </h2>
+          </div>
+          <p className="editorial-lead" style={{ maxWidth: '460px', marginTop: 0 }}>
+            Switch pairs and order notional sizes to observe how fixed gas
+            amortizes while DEX slippage scales with capital size.
+          </p>
+        </div>
+
+        <div
+          className={`preview-sheet reveal ${isVisible ? 'is-visible' : ''}`}
+        >
           <div className="preview-topbar">
             <div className="demo-badge-group">
-              <span className="demo-badge">
-                <span className="demo-badge-dot" aria-hidden="true" />
+              <span className="demo-stamp">
+                <span className="demo-stamp-dot" aria-hidden="true" />
                 DEMO DATA
               </span>
-              <p className="demo-disclaimer" id="preview-heading">
-                Fictional static exchange quotes &amp; simulated fee model — no live
+              <p className="demo-disclaimer">
+                Fictional static exchange quotes &amp; simulated fee schedule — no live
                 feeds or trading.
               </p>
             </div>
@@ -118,201 +131,183 @@ export function DashboardPreview() {
             </div>
           </div>
 
-          <div className="preview-body">
-            {/* Left column: Net Spread Inspector + Venue Quote Board */}
-            <div className="preview-primary-col">
-              <div className="preview-card">
-                <div className="card-header">
-                  <div>
-                    <h2 className="card-title">
-                      Net Arbitrage Breakdown · {activePair.symbol}
-                    </h2>
-                    <span className="card-subtitle">
-                      Simulated notional size:{' '}
-                      <strong className="tabular-nums">{formatUsd(tradeSize)}</strong>
-                    </span>
-                  </div>
+          <div className="preview-ledger">
+            <div className="ledger-main">
+              <div className="ledger-section-head">
+                <div>
+                  <h3 className="ledger-title">
+                    Net Arbitrage Breakdown · {activePair.symbol}
+                  </h3>
+                  <span className="ledger-sub">
+                    Simulated notional:{' '}
+                    <strong className="tabular-nums">{formatUsd(tradeSize)}</strong>
+                  </span>
+                </div>
+                <span
+                  className={`route-status-pill ${
+                    isPositiveNet
+                      ? 'route-status-pill--positive'
+                      : 'route-status-pill--trap'
+                  }`}
+                >
+                  {isPositiveNet ? 'EXECUTABLE NET EDGE' : 'FEE TRAP (NEGATIVE NET)'}
+                </span>
+              </div>
+
+              <div className="kpi-ruled-strip">
+                <div className="kpi-cell">
+                  <span className="kpi-label">Gross Spread</span>
+                  <span className="kpi-value tabular-nums">
+                    {formatPercent(activeRoute.grossSpreadPct)}
+                  </span>
+                  <span className="kpi-meta tabular-nums">
+                    {formatBps(activeRoute.grossSpreadBps, true)} ·{' '}
+                    {formatUsd(activeRoute.grossProfitUsd, true)}
+                  </span>
+                </div>
+
+                <div className="kpi-cell">
+                  <span className="kpi-label">Venue &amp; Pool Fees</span>
+                  <span className="kpi-value tabular-nums">
+                    -{formatUsd(activeRoute.venueFeesUsd)}
+                  </span>
+                  <span className="kpi-meta tabular-nums">
+                    -{formatBps(activeRoute.venueFeesBps)} combined
+                  </span>
+                </div>
+
+                <div className="kpi-cell">
+                  <span className="kpi-label">Gas &amp; Slippage</span>
+                  <span className="kpi-value tabular-nums">
+                    -{formatUsd(activeRoute.gasUsd + activeRoute.slippageUsd)}
+                  </span>
+                  <span className="kpi-meta tabular-nums">
+                    Gas {formatUsd(activeRoute.gasUsd)} · Slip{' '}
+                    {formatBps(activeRoute.slippageBps)}
+                  </span>
+                </div>
+
+                <div
+                  className={`kpi-cell ${
+                    isPositiveNet ? 'kpi-cell--net' : 'kpi-cell--negative'
+                  }`}
+                >
+                  <span className="kpi-label">Est. Net Spread</span>
                   <span
-                    className={`route-status-pill ${
-                      isPositiveNet
-                        ? 'route-status-pill--positive'
-                        : 'route-status-pill--trap'
+                    className={`kpi-value tabular-nums ${
+                      isPositiveNet ? 'kpi-value--positive' : 'kpi-value--negative'
                     }`}
                   >
-                    {isPositiveNet ? 'EXECUTABLE NET EDGE' : 'FEE TRAP (NEGATIVE NET)'}
+                    {formatPercent(activeRoute.netSpreadPct)}
                   </span>
-                </div>
-
-                {/* Primary metrics: Gross Spread, Fees, Gas+Slippage, Est. Net Spread */}
-                <div className="kpi-grid">
-                  <div className="kpi-tile">
-                    <span className="kpi-label">Gross Spread</span>
-                    <span className="kpi-value tabular-nums">
-                      {formatPercent(activeRoute.grossSpreadPct)}
-                    </span>
-                    <span className="kpi-meta tabular-nums">
-                      {formatBps(activeRoute.grossSpreadBps, true)} ·{' '}
-                      {formatUsd(activeRoute.grossProfitUsd, true)}
-                    </span>
-                  </div>
-
-                  <div className="kpi-tile">
-                    <span className="kpi-label">Venue &amp; Pool Fees</span>
-                    <span className="kpi-value tabular-nums">
-                      -{formatUsd(activeRoute.venueFeesUsd)}
-                    </span>
-                    <span className="kpi-meta tabular-nums">
-                      -{formatBps(activeRoute.venueFeesBps)} combined
-                    </span>
-                  </div>
-
-                  <div className="kpi-tile">
-                    <span className="kpi-label">Gas &amp; Slippage</span>
-                    <span className="kpi-value tabular-nums">
-                      -{formatUsd(activeRoute.gasUsd + activeRoute.slippageUsd)}
-                    </span>
-                    <span className="kpi-meta tabular-nums">
-                      Gas {formatUsd(activeRoute.gasUsd)} · Slip{' '}
-                      {formatBps(activeRoute.slippageBps)}
-                    </span>
-                  </div>
-
-                  <div
-                    className={`kpi-tile ${
-                      isPositiveNet ? 'kpi-tile--net' : 'kpi-tile--negative'
-                    }`}
-                  >
-                    <span className="kpi-label">Est. Net Spread</span>
-                    <span
-                      className={`kpi-value tabular-nums ${
-                        isPositiveNet ? 'kpi-value--positive' : 'kpi-value--negative'
-                      }`}
-                    >
-                      {formatPercent(activeRoute.netSpreadPct)}
-                    </span>
-                    <span className="kpi-meta tabular-nums">
-                      {formatBps(activeRoute.netSpreadBps, true)} ·{' '}
-                      <strong>{formatUsd(activeRoute.netProfitUsd, true)}</strong>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Buy / Sell route leg prices */}
-                <div className="route-legs-bar">
-                  <div className="leg-pill">
-                    <div>
-                      <span className="leg-direction">Buy Leg (Ask)</span>
-                      <div className="leg-venue">
-                        <span>{activeRoute.buyVenue.name}</span>
-                        <span
-                          className={`venue-type-badge ${
-                            activeRoute.buyVenue.type === 'CEX'
-                              ? 'venue-type-badge--cex'
-                              : 'venue-type-badge--dex'
-                          }`}
-                        >
-                          {activeRoute.buyVenue.type}
-                        </span>
-                      </div>
-                    </div>
-                    <span className="leg-price tabular-nums">
-                      {formatQuotePrice(activeRoute.buyPrice, activePair.priceDecimals)}
-                    </span>
-                  </div>
-
-                  <span className="route-arrow-bridge" aria-hidden="true">
-                    <ArrowRightIcon />
+                  <span className="kpi-meta tabular-nums">
+                    {formatBps(activeRoute.netSpreadBps, true)} ·{' '}
+                    <strong>{formatUsd(activeRoute.netProfitUsd, true)}</strong>
                   </span>
-
-                  <div className="leg-pill">
-                    <div>
-                      <span className="leg-direction">Sell Leg (Bid)</span>
-                      <div className="leg-venue">
-                        <span>{activeRoute.sellVenue.name}</span>
-                        <span
-                          className={`venue-type-badge ${
-                            activeRoute.sellVenue.type === 'CEX'
-                              ? 'venue-type-badge--cex'
-                              : 'venue-type-badge--dex'
-                          }`}
-                        >
-                          {activeRoute.sellVenue.type}
-                        </span>
-                      </div>
-                    </div>
-                    <span className="leg-price tabular-nums">
-                      {formatQuotePrice(activeRoute.sellPrice, activePair.priceDecimals)}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Gross-to-Net visual waterfall bar */}
-                <div className="waterfall-box">
-                  <div className="waterfall-header">
-                    <span>Spread Friction Composition</span>
-                    <span className="tabular-nums">
-                      Total Friction:{' '}
-                      <strong>-{formatUsd(activeRoute.totalFrictionUsd)}</strong> (
-                      {formatBps(activeRoute.totalFrictionBps)})
-                    </span>
-                  </div>
-
-                  <div
-                    className="waterfall-track"
-                    role="img"
-                    aria-label={`Gross spread ${formatPercent(activeRoute.grossSpreadPct)} broken down into fees, gas, slippage, and estimated net spread ${formatPercent(activeRoute.netSpreadPct)}`}
-                  >
-                    {netPct > 0 && (
-                      <div className="wf-segment wf-net" style={{ width: `${netPct}%` }} />
-                    )}
-                    <div className="wf-segment wf-fees" style={{ width: `${feesPct}%` }} />
-                    <div className="wf-segment wf-gas" style={{ width: `${gasPct}%` }} />
-                    <div
-                      className="wf-segment wf-slippage"
-                      style={{ width: `${slippagePct}%` }}
-                    />
-                  </div>
-
-                  <div className="waterfall-legend">
-                    <span className="legend-item">
-                      <span
-                        className="legend-swatch wf-net"
-                        aria-hidden="true"
-                      />
-                      Net Profit ({formatUsd(Math.max(activeRoute.netProfitUsd, 0))})
-                    </span>
-                    <span className="legend-item">
-                      <span
-                        className="legend-swatch wf-fees"
-                        aria-hidden="true"
-                      />
-                      Venue Fees ({formatUsd(activeRoute.venueFeesUsd)})
-                    </span>
-                    <span className="legend-item">
-                      <span
-                        className="legend-swatch wf-gas"
-                        aria-hidden="true"
-                      />
-                      Gas ({formatUsd(activeRoute.gasUsd)})
-                    </span>
-                    <span className="legend-item">
-                      <span
-                        className="legend-swatch wf-slippage"
-                        aria-hidden="true"
-                      />
-                      Slippage ({formatUsd(activeRoute.slippageUsd)})
-                    </span>
-                  </div>
                 </div>
               </div>
 
-              {/* Fictional Venue Quote Table */}
-              <div className="preview-card">
-                <div className="card-header">
+              <div className="route-legs-bar">
+                <div className="leg-pill">
                   <div>
-                    <h2 className="card-title">Fictional CEX &amp; DEX Quotes</h2>
-                    <span className="card-subtitle">
-                      Simulated venue prices and depth-based slippage for {activePair.symbol}
+                    <span className="leg-direction">Buy Leg (Ask)</span>
+                    <div className="leg-venue">
+                      <span>{activeRoute.buyVenue.name}</span>
+                      <span
+                        className={`venue-type-badge ${
+                          activeRoute.buyVenue.type === 'CEX'
+                            ? 'venue-type-badge--cex'
+                            : 'venue-type-badge--dex'
+                        }`}
+                      >
+                        {activeRoute.buyVenue.type}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="leg-price tabular-nums">
+                    {formatQuotePrice(activeRoute.buyPrice, activePair.priceDecimals)}
+                  </span>
+                </div>
+
+                <span className="route-arrow-bridge" aria-hidden="true">
+                  <ArrowRightIcon />
+                </span>
+
+                <div className="leg-pill">
+                  <div>
+                    <span className="leg-direction">Sell Leg (Bid)</span>
+                    <div className="leg-venue">
+                      <span>{activeRoute.sellVenue.name}</span>
+                      <span
+                        className={`venue-type-badge ${
+                          activeRoute.sellVenue.type === 'CEX'
+                            ? 'venue-type-badge--cex'
+                            : 'venue-type-badge--dex'
+                        }`}
+                      >
+                        {activeRoute.sellVenue.type}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="leg-price tabular-nums">
+                    {formatQuotePrice(activeRoute.sellPrice, activePair.priceDecimals)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="waterfall-box">
+                <div className="waterfall-header">
+                  <span>Spread Friction Composition</span>
+                  <span className="tabular-nums">
+                    Total Friction:{' '}
+                    <strong>-{formatUsd(activeRoute.totalFrictionUsd)}</strong> (
+                    {formatBps(activeRoute.totalFrictionBps)})
+                  </span>
+                </div>
+
+                <div
+                  className="waterfall-track"
+                  role="img"
+                  aria-label={`Gross spread ${formatPercent(activeRoute.grossSpreadPct)} broken down into fees, gas, slippage, and estimated net spread ${formatPercent(activeRoute.netSpreadPct)}`}
+                >
+                  {netPct > 0 && (
+                    <div className="wf-segment wf-net" style={{ width: `${netPct}%` }} />
+                  )}
+                  <div className="wf-segment wf-fees" style={{ width: `${feesPct}%` }} />
+                  <div className="wf-segment wf-gas" style={{ width: `${gasPct}%` }} />
+                  <div
+                    className="wf-segment wf-slippage"
+                    style={{ width: `${slippagePct}%` }}
+                  />
+                </div>
+
+                <div className="waterfall-legend">
+                  <span className="legend-item">
+                    <span className="legend-swatch wf-net" aria-hidden="true" />
+                    Net Profit ({formatUsd(Math.max(activeRoute.netProfitUsd, 0))})
+                  </span>
+                  <span className="legend-item">
+                    <span className="legend-swatch wf-fees" aria-hidden="true" />
+                    Venue Fees ({formatUsd(activeRoute.venueFeesUsd)})
+                  </span>
+                  <span className="legend-item">
+                    <span className="legend-swatch wf-gas" aria-hidden="true" />
+                    Gas ({formatUsd(activeRoute.gasUsd)})
+                  </span>
+                  <span className="legend-item">
+                    <span className="legend-swatch wf-slippage" aria-hidden="true" />
+                    Slippage ({formatUsd(activeRoute.slippageUsd)})
+                  </span>
+                </div>
+              </div>
+
+              <div className="venue-quote-block">
+                <div className="ledger-section-head">
+                  <div>
+                    <h3 className="ledger-title">Fictional CEX &amp; DEX Quotes</h3>
+                    <span className="ledger-sub">
+                      Simulated venue prices and depth-based slippage for{' '}
+                      {activePair.symbol}
                     </span>
                   </div>
                 </div>
@@ -385,12 +380,11 @@ export function DashboardPreview() {
               </div>
             </div>
 
-            {/* Right column: Ranked Candidate Routes */}
-            <aside className="preview-card" aria-label="Candidate arbitrage routes">
-              <div className="card-header">
+            <aside className="ledger-sidebar" aria-label="Candidate arbitrage routes">
+              <div className="ledger-section-head">
                 <div>
-                  <h2 className="card-title">Ranked Cross-Venue Routes</h2>
-                  <span className="card-subtitle">
+                  <h3 className="ledger-title">Ranked Cross-Venue Routes</h3>
+                  <span className="ledger-sub">
                     Select any route to inspect fee &amp; slippage impact
                   </span>
                 </div>
@@ -455,11 +449,11 @@ export function DashboardPreview() {
               </div>
 
               <p className="route-note">
-                <strong>Why net ranking matters:</strong> Try switching size between{' '}
+                <strong>Why net ranking matters:</strong> Toggle between{' '}
                 <span className="tabular-nums">$5k</span> and{' '}
-                <span className="tabular-nums">$100k</span> or clicking a{' '}
+                <span className="tabular-nums">$100k</span> or select a{' '}
                 <strong>FEE TRAP</strong> route—positive gross spreads frequently turn
-                negative once AMM pool fees and order-size slippage are included.
+                negative once AMM pool fees and order-size slippage clear.
               </p>
             </aside>
           </div>
