@@ -9,12 +9,13 @@ interface NavItem {
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Overview', href: '#overview' },
-  { label: 'Spread Preview', href: '#dashboard-preview' },
+  { label: 'Preview', href: '#dashboard-preview' },
   { label: 'Scanner', href: '#scanner' },
   { label: 'Calculator', href: '#calculator' },
-  { label: 'Workflow', href: '#workflow' },
-  { label: 'Capabilities', href: '#features' },
+  { label: 'Analytics', href: '#analytics' },
+  { label: 'Coverage', href: '#exchanges' },
+  { label: 'SoraPilot', href: '#sorapilot' },
+  { label: 'FAQ', href: '#faq' },
 ];
 
 interface NavbarProps {

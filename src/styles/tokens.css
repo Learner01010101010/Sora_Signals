@@ -40,10 +40,6 @@
   --accent-coral-soft: rgba(200, 82, 64, 0.1);
 
   /* Semantic Indicators */
-  --demo-bg: #17191e;
-  --demo-border: #17191e;
-  --demo-text: #f7f4ee;
-
   --cex-bg: rgba(29, 78, 216, 0.09);
   --cex-text: #1e40af;
   --dex-bg: rgba(47, 111, 85, 0.11);
@@ -97,10 +93,6 @@
   --accent-coral: #e07666;
   --accent-coral-bright: #ef8b7c;
   --accent-coral-soft: rgba(224, 118, 102, 0.14);
-
-  --demo-bg: #f2efe8;
-  --demo-border: #f2efe8;
-  --demo-text: #121418;
 
   --cex-bg: rgba(96, 165, 250, 0.15);
   --cex-text: #93c5fd;

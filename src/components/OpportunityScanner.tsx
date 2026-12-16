@@ -118,10 +118,10 @@ export function OpportunityScanner({ onLoadIntoCalculator }: OpportunityScannerP
   ]);
 
   const selectedEntry = useMemo(() => {
+    if (filteredRows.length === 0) return null;
     const match = filteredRows.find((row) => row.opp.id === selectedOppId);
-    if (match) return match;
-    return filteredRows[0] ?? enrichedRows[0];
-  }, [enrichedRows, filteredRows, selectedOppId]);
+    return match ?? filteredRows[0];
+  }, [filteredRows, selectedOppId]);
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -168,12 +168,8 @@ export function OpportunityScanner({ onLoadIntoCalculator }: OpportunityScannerP
           </div>
 
           <div className="scanner-header-meta">
-            <span className="demo-stamp">
-              <span className="demo-stamp-dot" aria-hidden="true" />
-              DEMO DATA
-            </span>
             <span className="ledger-sub">
-              Simulated cross-venue scan · Static sample dataset
+              Illustrative sample data · Static dataset
             </span>
           </div>
         </div>
@@ -332,7 +328,7 @@ export function OpportunityScanner({ onLoadIntoCalculator }: OpportunityScannerP
                   </thead>
                   <tbody>
                     {filteredRows.map(({ opp, metrics }) => {
-                      const isSelected = opp.id === selectedEntry.opp.id;
+                      const isSelected = selectedEntry?.opp.id === opp.id;
                       const isPositive = metrics.netProfitUsd > 0;
 
                       return (
@@ -406,8 +402,8 @@ export function OpportunityScanner({ onLoadIntoCalculator }: OpportunityScannerP
             </div>
 
             <OpportunityDetailsPanel
-              opportunity={selectedEntry.opp}
-              metrics={selectedEntry.metrics}
+              opportunity={selectedEntry?.opp ?? null}
+              metrics={selectedEntry?.metrics ?? null}
               notionalUsd={notionalUsd}
               onLoadIntoCalculator={(opp) => onLoadIntoCalculator(opp, notionalUsd)}
             />

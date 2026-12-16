@@ -79,7 +79,7 @@ export interface DemoOpportunity {
   liquidityDepthUsd: number;
   volume24hUsd: number;
   executionTier: 'Deep' | 'Balanced' | 'Thin';
-  updatedAgo: string;
+  snapshotLabel: string;
   buyDepthLevels: readonly OrderBookDepthLevel[];
   sellDepthLevels: readonly OrderBookDepthLevel[];
 }

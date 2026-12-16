@@ -20,7 +20,7 @@
   overflow: hidden;
 }
 
-/* Top bar with DEMO DATA & segmented selectors */
+/* Sample-data note and segmented selectors */
 .preview-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -32,7 +32,7 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.demo-badge-group {
+.sample-data-note {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

@@ -23,10 +23,6 @@ export function Hero() {
             <span className="hero-eyebrow">
               CEX &amp; DEX Cross-Venue Arbitrage Intelligence
             </span>
-            <span className="demo-stamp">
-              <span className="demo-stamp-dot" aria-hidden="true" />
-              DEMO DATA
-            </span>
           </div>
 
           <h1
@@ -101,10 +97,6 @@ export function Hero() {
         >
           <div className="specimen-header">
             <h2 className="specimen-title">Spread Decay Ledger · Sample</h2>
-            <span className="demo-stamp">
-              <span className="demo-stamp-dot" aria-hidden="true" />
-              DEMO DATA
-            </span>
           </div>
 
           <div className="specimen-body">

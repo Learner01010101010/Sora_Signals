@@ -9,8 +9,8 @@ import {
 import { ArrowRightIcon } from './Icons';
 
 interface OpportunityDetailsPanelProps {
-  opportunity: DemoOpportunity;
-  metrics: CalculatorResult;
+  opportunity: DemoOpportunity | null;
+  metrics: CalculatorResult | null;
   notionalUsd: number;
   onLoadIntoCalculator: (opportunity: DemoOpportunity) => void;
 }
@@ -21,6 +21,22 @@ export function OpportunityDetailsPanel({
   notionalUsd,
   onLoadIntoCalculator,
 }: OpportunityDetailsPanelProps) {
+  if (!opportunity || !metrics) {
+    return (
+      <aside className="details-panel" aria-label="Selected opportunity details">
+        <div className="details-header">
+          <div>
+            <h3 className="details-title">No route selected</h3>
+            <p className="details-subtitle">
+              Illustrative sample snapshot · Adjust or reset scanner filters to
+              inspect an arbitrage pair and route.
+            </p>
+          </div>
+        </div>
+      </aside>
+    );
+  }
+
   const isPositiveNet = metrics.netProfitUsd > 0;
   const maxBuyDepth =
     opportunity.buyDepthLevels[opportunity.buyDepthLevels.length - 1]?.cumulativeUsd || 1;
@@ -35,15 +51,11 @@ export function OpportunityDetailsPanel({
     <aside className="details-panel" aria-label="Selected opportunity details">
       <div className="details-header">
         <div>
-          <span className="demo-stamp">
-            <span className="demo-stamp-dot" aria-hidden="true" />
-            DEMO DATA
-          </span>
           <h3 className="details-title">
-            {opportunity.pair} · Route Inspection
+            {opportunity.pair} · {opportunity.buyVenue} → {opportunity.sellVenue}
           </h3>
           <p className="details-subtitle">
-            {opportunity.settlementRail} · Updated {opportunity.updatedAgo}
+            {opportunity.settlementRail} · {opportunity.snapshotLabel}
           </p>
         </div>
         <span className="tier-badge">{opportunity.executionTier} Depth</span>

@@ -73,9 +73,8 @@ export function ProfitabilityCalculator({
             </p>
           </div>
 
-          <span className="demo-stamp">
-            <span className="demo-stamp-dot" aria-hidden="true" />
-            DEMO DATA
+          <span className="ledger-sub">
+            Illustrative inputs and estimates
           </span>
         </div>
 
@@ -258,10 +257,6 @@ export function ProfitabilityCalculator({
               <div className="calc-net-hero">
                 <div className="calc-net-top">
                   <span className="calc-net-label">Estimated Net Profit</span>
-                  <span className="demo-stamp">
-                    <span className="demo-stamp-dot" aria-hidden="true" />
-                    DEMO DATA
-                  </span>
                 </div>
 
                 <p

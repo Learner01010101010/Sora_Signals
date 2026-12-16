@@ -71,7 +71,7 @@ export function DashboardPreview() {
           <div>
             <span className="editorial-kicker">Interactive Spread Desk</span>
             <h2 id="preview-heading" className="editorial-heading">
-              Gross spread vs. true net execution.
+              Gross spread vs. estimated net spread.
             </h2>
           </div>
           <p className="editorial-lead" style={{ maxWidth: '460px', marginTop: 0 }}>
@@ -84,11 +84,7 @@ export function DashboardPreview() {
           className={`preview-sheet reveal ${isVisible ? 'is-visible' : ''}`}
         >
           <div className="preview-topbar">
-            <div className="demo-badge-group">
-              <span className="demo-stamp">
-                <span className="demo-stamp-dot" aria-hidden="true" />
-                DEMO DATA
-              </span>
+            <div className="sample-data-note">
               <p className="demo-disclaimer">
                 Fictional static exchange quotes &amp; simulated fee schedule — no live
                 feeds or trading.
@@ -150,7 +146,7 @@ export function DashboardPreview() {
                       : 'route-status-pill--trap'
                   }`}
                 >
-                  {isPositiveNet ? 'EXECUTABLE NET EDGE' : 'FEE TRAP (NEGATIVE NET)'}
+                  {isPositiveNet ? 'SAMPLE POSITIVE NET EDGE' : 'SAMPLE FEE TRAP'}
                 </span>
               </div>
 

@@ -1,0 +1,247 @@
+.alerts-section {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.alerts-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.workflow-concept-label {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.alert-workflow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (min-width: 860px) {
+  .alert-workflow {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.85fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+}
+
+.workflow-step {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.workflow-step-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+}
+
+.workflow-step-number {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent-cobalt-soft);
+  color: var(--accent-cobalt);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.workflow-step-kicker {
+  color: var(--accent-cobalt);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.workflow-step h3 {
+  margin: 0.08rem 0 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.saved-route-card,
+.telegram-preview-card,
+.telegram-empty-state {
+  padding: 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+}
+
+.saved-route-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.saved-route-top strong {
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.saved-route-top span,
+.saved-route-card > p {
+  color: var(--text-muted);
+  font-size: 0.73rem;
+}
+
+.saved-route-card > p {
+  margin: 0.25rem 0 0.85rem;
+  font-family: var(--font-mono);
+}
+
+.saved-route-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+}
+
+.saved-route-metrics strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.save-opportunity-btn {
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.62rem 0.8rem;
+  border: 1px solid var(--accent-cobalt);
+  border-radius: var(--radius-xs);
+  background: var(--accent-cobalt);
+  color: var(--text-inverse);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-opportunity-btn[aria-pressed='true'] {
+  background: var(--accent-cobalt-soft);
+  color: var(--accent-cobalt);
+}
+
+.threshold-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+}
+
+.threshold-control input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent-cobalt);
+}
+
+.threshold-value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.workflow-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.workflow-connector-line {
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+@media (max-width: 859px) {
+  .workflow-connector {
+    flex-direction: column;
+  }
+
+  .workflow-connector-line {
+    width: 1px;
+    height: 1.25rem;
+  }
+}
+
+.telegram-preview-card,
+.telegram-empty-state {
+  min-height: 12.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.telegram-preview-status,
+.telegram-empty-state > span {
+  color: var(--accent-cobalt);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.telegram-preview-card > strong {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+.telegram-preview-card > span:not(.telegram-preview-status) {
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+}
+
+.telegram-preview-card .telegram-preview-net {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--accent-sage);
+  font-family: var(--font-mono);
+}
+
+.telegram-empty-state p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.alert-preview-disclaimer {
+  margin: 0.9rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}

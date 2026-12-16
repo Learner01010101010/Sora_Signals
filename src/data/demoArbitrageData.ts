@@ -291,7 +291,7 @@ export const DEMO_OPPORTUNITIES: readonly DemoOpportunity[] = [
     liquidityDepthUsd: 640000,
     volume24hUsd: 48200000,
     executionTier: 'Deep',
-    updatedAgo: '4s ago (demo)',
+    snapshotLabel: 'Illustrative sample snapshot',
     buyDepthLevels: [
       { price: 3276.4, sizeUsd: 42000, cumulativeUsd: 42000 },
       { price: 3277.1, sizeUsd: 88000, cumulativeUsd: 130000 },
@@ -326,7 +326,7 @@ export const DEMO_OPPORTUNITIES: readonly DemoOpportunity[] = [
     liquidityDepthUsd: 920000,
     volume24hUsd: 112500000,
     executionTier: 'Deep',
-    updatedAgo: '2s ago (demo)',
+    snapshotLabel: 'Illustrative sample snapshot',
     buyDepthLevels: [
       { price: 91235.0, sizeUsd: 95000, cumulativeUsd: 95000 },
       { price: 91248.0, sizeUsd: 170000, cumulativeUsd: 265000 },
@@ -361,7 +361,7 @@ export const DEMO_OPPORTUNITIES: readonly DemoOpportunity[] = [
     liquidityDepthUsd: 310000,
     volume24hUsd: 14600000,
     executionTier: 'Balanced',
-    updatedAgo: '6s ago (demo)',
+    snapshotLabel: 'Illustrative sample snapshot',
     buyDepthLevels: [
       { price: 0.9412, sizeUsd: 29000, cumulativeUsd: 29000 },
       { price: 0.9419, sizeUsd: 52000, cumulativeUsd: 81000 },
@@ -396,7 +396,7 @@ export const DEMO_OPPORTUNITIES: readonly DemoOpportunity[] = [
     liquidityDepthUsd: 540000,
     volume24hUsd: 36900000,
     executionTier: 'Deep',
-    updatedAgo: '3s ago (demo)',
+    snapshotLabel: 'Illustrative sample snapshot',
     buyDepthLevels: [
       { price: 183.12, sizeUsd: 46000, cumulativeUsd: 46000 },
       { price: 183.24, sizeUsd: 92000, cumulativeUsd: 138000 },
@@ -431,7 +431,7 @@ export const DEMO_OPPORTUNITIES: readonly DemoOpportunity[] = [
     liquidityDepthUsd: 285000,
     volume24hUsd: 9800000,
     executionTier: 'Balanced',
-    updatedAgo: '7s ago (demo)',
+    snapshotLabel: 'Illustrative sample snapshot',
     buyDepthLevels: [
       { price: 21.66, sizeUsd: 26000, cumulativeUsd: 26000 },
       { price: 21.675, sizeUsd: 54000, cumulativeUsd: 80000 },
@@ -466,7 +466,7 @@ export const DEMO_OPPORTUNITIES: readonly DemoOpportunity[] = [
     liquidityDepthUsd: 410000,
     volume24hUsd: 18400000,
     executionTier: 'Deep',
-    updatedAgo: '5s ago (demo)',
+    snapshotLabel: 'Illustrative sample snapshot',
     buyDepthLevels: [
       { price: 41.18, sizeUsd: 39000, cumulativeUsd: 39000 },
       { price: 41.21, sizeUsd: 78000, cumulativeUsd: 117000 },
@@ -501,7 +501,7 @@ export const DEMO_OPPORTUNITIES: readonly DemoOpportunity[] = [
     liquidityDepthUsd: 195000,
     volume24hUsd: 8100000,
     executionTier: 'Thin',
-    updatedAgo: '9s ago (demo)',
+    snapshotLabel: 'Illustrative sample snapshot',
     buyDepthLevels: [
       { price: 3276.4, sizeUsd: 42000, cumulativeUsd: 42000 },
       { price: 3277.1, sizeUsd: 88000, cumulativeUsd: 130000 },
@@ -536,7 +536,7 @@ export const DEMO_OPPORTUNITIES: readonly DemoOpportunity[] = [
     liquidityDepthUsd: 168000,
     volume24hUsd: 4900000,
     executionTier: 'Thin',
-    updatedAgo: '11s ago (demo)',
+    snapshotLabel: 'Illustrative sample snapshot',
     buyDepthLevels: [
       { price: 268.4, sizeUsd: 18000, cumulativeUsd: 18000 },
       { price: 268.75, sizeUsd: 34000, cumulativeUsd: 52000 },
@@ -571,7 +571,7 @@ export const DEMO_OPPORTUNITIES: readonly DemoOpportunity[] = [
     liquidityDepthUsd: 380000,
     volume24hUsd: 21300000,
     executionTier: 'Balanced',
-    updatedAgo: '4s ago (demo)',
+    snapshotLabel: 'Illustrative sample snapshot',
     buyDepthLevels: [
       { price: 3.412, sizeUsd: 34000, cumulativeUsd: 34000 },
       { price: 3.415, sizeUsd: 68000, cumulativeUsd: 102000 },
