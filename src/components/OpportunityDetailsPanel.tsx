@@ -13,6 +13,8 @@ interface OpportunityDetailsPanelProps {
   metrics: CalculatorResult | null;
   notionalUsd: number;
   onLoadIntoCalculator: (opportunity: DemoOpportunity) => void;
+  onSaveOpportunity: (opportunity: DemoOpportunity) => void;
+  isSaved: boolean;
 }
 
 export function OpportunityDetailsPanel({
@@ -20,6 +22,8 @@ export function OpportunityDetailsPanel({
   metrics,
   notionalUsd,
   onLoadIntoCalculator,
+  onSaveOpportunity,
+  isSaved,
 }: OpportunityDetailsPanelProps) {
   if (!opportunity || !metrics) {
     return (
@@ -214,14 +218,24 @@ export function OpportunityDetailsPanel({
         </ul>
       </div>
 
-      <button
-        type="button"
-        className="load-calc-btn"
-        onClick={() => onLoadIntoCalculator(opportunity)}
-      >
-        <span>Simulate in Profitability Calculator</span>
-        <ArrowRightIcon />
-      </button>
+      <div className="details-actions">
+        <button
+          type="button"
+          className="load-calc-btn"
+          onClick={() => onSaveOpportunity(opportunity)}
+          disabled={isSaved}
+        >
+          <span>{isSaved ? 'Saved to watchlist' : 'Save route to watchlist'}</span>
+        </button>
+        <button
+          type="button"
+          className="load-calc-btn"
+          onClick={() => onLoadIntoCalculator(opportunity)}
+        >
+          <span>Simulate in Profitability Calculator</span>
+          <ArrowRightIcon />
+        </button>
+      </div>
     </aside>
   );
 }

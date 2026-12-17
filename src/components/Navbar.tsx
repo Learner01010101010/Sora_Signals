@@ -13,7 +13,6 @@ const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Scanner', href: '#scanner' },
   { label: 'Calculator', href: '#calculator' },
   { label: 'Analytics', href: '#analytics' },
-  { label: 'Coverage', href: '#exchanges' },
   { label: 'SoraPilot', href: '#sorapilot' },
   { label: 'FAQ', href: '#faq' },
 ];

@@ -150,6 +150,16 @@
   background: var(--bg-surface-alt);
 }
 
+@media (max-width: 419px) {
+  .brand-edition {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 0.5rem;
+  }
+}
+
 @media (min-width: 960px) {
   .desktop-nav {
     display: flex;

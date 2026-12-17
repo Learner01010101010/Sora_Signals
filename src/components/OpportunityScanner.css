@@ -567,3 +567,25 @@
 .load-calc-btn:hover {
   background: var(--accent-cobalt-bright);
 }
+
+.details-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.details-actions .load-calc-btn {
+  margin-top: 0;
+}
+
+.details-actions .load-calc-btn:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+@media (max-width: 560px) {
+  .details-actions {
+    grid-template-columns: 1fr;
+  }
+}

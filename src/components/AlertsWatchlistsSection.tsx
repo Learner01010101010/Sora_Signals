@@ -1,18 +1,104 @@
-import { useState } from 'react';
-import { DEMO_OPPORTUNITIES } from '../data/demoArbitrageData';
+import { useEffect, useState } from 'react';
 import { useInView } from '../hooks/useInView';
-import { evaluateOpportunity, formatBps, formatUsd } from '../utils/spreadMath';
+import type { SavedRoute } from '../types/watchlist';
+import type { LiveArbitragePayload } from '../types/arbitrageLive';
+import { getApiUrl } from '../utils/api';
 import './AlertsWatchlistsSection.css';
 
-const SAMPLE_NOTIONAL_USD = 25000;
+interface AlertsWatchlistsSectionProps {
+  routes: SavedRoute[];
+  onRoutesChange: (routes: SavedRoute[]) => void;
+  livePayloads: Partial<Record<5000 | 25000 | 100000, LiveArbitragePayload>>;
+  liveUnavailable: boolean;
+}
 
-export function AlertsWatchlistsSection() {
+type MarketStatusDetail = {
+  status?: 'LIVE' | 'RECONNECTING' | 'DISCONNECTED';
+  stale?: boolean;
+};
+
+export function AlertsWatchlistsSection({
+  routes,
+  onRoutesChange,
+  livePayloads,
+  liveUnavailable,
+}: AlertsWatchlistsSectionProps) {
   const { ref, isVisible } = useInView<HTMLElement>();
-  const [isSaved, setIsSaved] = useState(false);
-  const [thresholdBps, setThresholdBps] = useState(35);
-  const opportunity = DEMO_OPPORTUNITIES[0];
-  const metrics = evaluateOpportunity(opportunity, SAMPLE_NOTIONAL_USD);
-  const qualifies = metrics.netSpreadBps >= thresholdBps;
+  const [marketStatus, setMarketStatus] = useState<'LIVE' | 'RECONNECTING' | 'DISCONNECTED'>('RECONNECTING');
+  const [marketStale, setMarketStale] = useState(false);
+  const [telegramChatId, setTelegramChatId] = useState(
+    () => localStorage.getItem('sorasignals.telegramChatId') || '',
+  );
+  const [telegramStatus, setTelegramStatus] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleStatus = (event: Event) => {
+      const detail = (event as CustomEvent<MarketStatusDetail>).detail;
+      if (detail.status) setMarketStatus(detail.status);
+      setMarketStale(Boolean(detail.stale));
+    };
+    window.addEventListener('sorasignals-market-status', handleStatus);
+    window.dispatchEvent(new Event('sorasignals-market-status-request'));
+    return () => window.removeEventListener('sorasignals-market-status', handleStatus);
+  }, []);
+
+  const updateRoute = (id: string, patch: Partial<SavedRoute>) => {
+    onRoutesChange(routes.map((route) => (route.id === id ? { ...route, ...patch } : route)));
+  };
+
+  const removeRoute = (id: string) => {
+    onRoutesChange(routes.filter((route) => route.id !== id));
+  };
+
+  const configureTelegram = async () => {
+    setTelegramStatus(null);
+    try {
+      const response = await fetch(getApiUrl('/api/telegram/configure'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chatId: telegramChatId }),
+      });
+      const payload: unknown = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(
+        typeof payload === 'object' && payload !== null &&
+        typeof (payload as { error?: unknown }).error === 'string'
+          ? (payload as { error: string }).error
+          : 'Telegram configuration failed.',
+      );
+      localStorage.setItem('sorasignals.telegramChatId', telegramChatId);
+      setTelegramStatus('Configured');
+    } catch (error) {
+      setTelegramStatus(error instanceof Error ? error.message : 'Telegram configuration failed.');
+    }
+  };
+
+  useEffect(() => {
+    if (!telegramChatId || routes.length === 0) return;
+    const timer = window.setTimeout(() => {
+      routes.forEach(async (route) => {
+        if (route.source !== 'live' || route.paused) return;
+        const payload = livePayloads[route.notionalUsd as 5000 | 25000 | 100000];
+        if (!payload || isPayloadStale(payload)) return;
+        await fetch(getApiUrl('/api/alerts/evaluate'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chatId: telegramChatId,
+            route,
+            direction: route.liveDirection,
+            payload,
+          }),
+        }).catch(() => undefined);
+      });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [livePayloads, routes, telegramChatId]);
+
+  const marketAvailable = marketStatus === 'LIVE' && !marketStale;
+  const formatTimestamp = (payload?: LiveArbitragePayload) =>
+    payload
+      ? new Date(payload.timestamps.binanceDepth).toLocaleString()
+      : 'Unavailable';
 
   return (
     <section
@@ -26,118 +112,172 @@ export function AlertsWatchlistsSection() {
           <div style={{ maxWidth: '680px' }}>
             <span className="editorial-kicker">07 · Alerts &amp; Watchlists</span>
             <h2 id="alerts-heading" className="editorial-heading">
-              Save a route. Set a threshold. Preview the alert.
+              Route watchlist
             </h2>
             <p className="editorial-lead">
-              A single conceptual workflow shows how a saved opportunity could
-              lead to a Telegram alert when its estimated net spread clears your
-              chosen threshold.
+              Monitor saved live CEX–DEX routes and estimated spread thresholds.
             </p>
           </div>
-          <span className="workflow-concept-label">Conceptual preview · sample values</span>
+          <span className={`watchlist-market-status ${marketAvailable ? 'is-live' : ''}`}>
+            Market {marketAvailable ? 'LIVE' : marketStale ? 'STALE' : 'UNAVAILABLE'}
+          </span>
         </div>
 
-        <div className={`alert-workflow reveal ${isVisible ? 'is-visible' : ''}`}>
-          <article className="workflow-step">
-            <div className="workflow-step-heading">
-              <span className="workflow-step-number">01</span>
-              <div>
-                <span className="workflow-step-kicker">Watchlist</span>
-                <h3>Save an opportunity</h3>
-              </div>
-            </div>
+        <div className="telegram-config">
+          <label>
+            <span>Telegram chat ID</span>
+            <input
+              type="text"
+              inputMode="text"
+              value={telegramChatId}
+              onChange={(event) => setTelegramChatId(event.target.value)}
+              placeholder="Numeric chat ID"
+            />
+          </label>
+          <button type="button" onClick={() => void configureTelegram()}>
+            Configure notifications
+          </button>
+          {telegramStatus && <small>{telegramStatus}</small>}
+        </div>
 
-            <div className="saved-route-card">
-              <div className="saved-route-top">
-                <strong>{opportunity.pair}</strong>
-                <span>Illustrative sample</span>
-              </div>
-              <p>
-                {opportunity.buyVenue} <span aria-hidden="true">→</span>{' '}
-                {opportunity.sellVenue}
-              </p>
-              <div className="saved-route-metrics">
-                <span>
-                  Est. net <strong>{formatBps(metrics.netSpreadBps, true)}</strong>
-                </span>
-                <span>
-                  At {formatUsd(SAMPLE_NOTIONAL_USD)}{' '}
-                  <strong>{formatUsd(metrics.netProfitUsd, true)}</strong>
-                </span>
-              </div>
-              <button
-                type="button"
-                className="save-opportunity-btn"
-                aria-pressed={isSaved}
-                onClick={() => setIsSaved((saved) => !saved)}
-              >
-                {isSaved ? 'Saved to preview watchlist' : 'Save opportunity'}
-              </button>
-            </div>
-
-            <label className="threshold-control" htmlFor="alert-threshold">
-              <span>Alert above estimated net spread</span>
-              <output htmlFor="alert-threshold" className="threshold-value">
-                +{thresholdBps} bps
-              </output>
-              <input
-                id="alert-threshold"
-                type="range"
-                min="0"
-                max="100"
-                step="5"
-                value={thresholdBps}
-                onChange={(event) => setThresholdBps(Number(event.target.value))}
-              />
-            </label>
-          </article>
-
-          <div className="workflow-connector" aria-hidden="true">
-            <span>THRESHOLD CHECK</span>
-            <span className="workflow-connector-line" />
+        {routes.length === 0 ? (
+          <div className={`watchlist-empty reveal ${isVisible ? 'is-visible' : ''}`}>
+            <strong>No routes saved</strong>
+            <p>Select an opportunity in the scanner and choose “Save route to watchlist.”</p>
+            <a href="#scanner">Open scanner</a>
           </div>
-
-          <article className="workflow-step workflow-step--alert" aria-live="polite">
-            <div className="workflow-step-heading">
-              <span className="workflow-step-number">02</span>
-              <div>
-                <span className="workflow-step-kicker">Telegram</span>
-                <h3>Alert preview</h3>
-              </div>
+        ) : (
+          <div className={`watchlist-terminal reveal ${isVisible ? 'is-visible' : ''}`}>
+            <div className="watchlist-terminal-head">
+              <span>Saved routes</span>
+              <span>{routes.length} route{routes.length === 1 ? '' : 's'}</span>
             </div>
 
-            {isSaved && qualifies ? (
-              <div className="telegram-preview-card">
-                <span className="telegram-preview-status">WOULD QUALIFY · SAMPLE ONLY</span>
-                <strong>{opportunity.pair}</strong>
-                <span>
-                  {opportunity.buyVenue} → {opportunity.sellVenue}
-                </span>
-                <span className="telegram-preview-net">
-                  Est. net {formatBps(metrics.netSpreadBps, true)} ·{' '}
-                  {formatUsd(metrics.netProfitUsd, true)} on{' '}
-                  {formatUsd(SAMPLE_NOTIONAL_USD)}
-                </span>
-              </div>
-            ) : (
-              <div className="telegram-empty-state">
-                <span>{isSaved ? 'BELOW SAMPLE THRESHOLD' : 'NO SAMPLE ROUTE SAVED'}</span>
-                <p>
-                  {isSaved
-                    ? 'Raise or lower the threshold to preview how this sample route would be evaluated.'
-                    : 'Save the sample opportunity to see how a Telegram alert could look.'}
-                </p>
-              </div>
-            )}
-          </article>
-        </div>
+            {routes.map((route) => {
+              const livePayload =
+                livePayloads[route.notionalUsd as 5000 | 25000 | 100000];
+              const liveDirection = route.liveDirection
+                ? livePayload?.directions.find(
+                    (direction) => direction.direction === route.liveDirection,
+                  )
+                : undefined;
+              const illustrative = route.source !== 'live';
+
+              if (illustrative) {
+                return (
+                  <article className="watchlist-row" key={route.id}>
+                    <strong>{route.pair}</strong>
+                    <span className="watchlist-status unavailable">Live opportunity unavailable</span>
+                    <button type="button" onClick={() => removeRoute(route.id)}>Delete</button>
+                  </article>
+                );
+              }
+
+              const dataFresh =
+                !liveUnavailable &&
+                Boolean(livePayload) &&
+                !isPayloadStale(livePayload);
+              const status = route.paused
+                ? 'PAUSED'
+                : !dataFresh
+                  ? 'DATA UNAVAILABLE'
+                  : liveDirection
+                    ? liveDirection.netSpreadBps >= route.thresholdBps
+                      ? 'LIVE · THRESHOLD MET'
+                      : 'LIVE · BELOW THRESHOLD'
+                    : 'DATA UNAVAILABLE';
+
+              const stale = livePayload ? isPayloadStale(livePayload) : false;
+              const statusLabel = route.paused
+                ? 'PAUSED'
+                : stale
+                  ? 'STALE'
+                  : status;
+
+              return (
+                <article className="watchlist-row" key={route.id}>
+                  <div className="watchlist-route">
+                    <strong>{route.pair}</strong>
+                    <span>{route.buyVenue} → {route.sellVenue}</span>
+                  </div>
+
+                  <dl className="watchlist-metrics">
+                    <div>
+                      <dt>Est. net spread</dt>
+                      <dd>{liveDirection ? `${liveDirection.netSpreadBps.toFixed(2)} bps` : '—'}</dd>
+                    </div>
+                    <div>
+                      <dt>Est. result</dt>
+                      <dd>{liveDirection ? `$${liveDirection.netUsd.toFixed(2)}` : '—'}</dd>
+                    </div>
+                  </dl>
+
+                  <div className="watchlist-controls">
+                    <label>
+                      <span>Threshold</span>
+                      <input
+                        type="number"
+                        min="-500"
+                        max="500"
+                        step="1"
+                        value={route.thresholdBps}
+                        onChange={(event) =>
+                          updateRoute(route.id, {
+                            thresholdBps: Number(event.target.value),
+                          })
+                        }
+                      />
+                      <small>bps</small>
+                    </label>
+                    <label>
+                      <span>Notional</span>
+                      <select
+                        value={route.notionalUsd}
+                        onChange={(event) =>
+                          updateRoute(route.id, { notionalUsd: Number(event.target.value) })
+                        }
+                      >
+                        <option value={5000}>$5k</option>
+                        <option value={25000}>$25k</option>
+                        <option value={100000}>$100k</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div className="watchlist-actions">
+                    <span className={`watchlist-status ${status.toLowerCase().replaceAll(' ', '-')}`}>
+                      {statusLabel}
+                    </span>
+                    <small>Updated: {formatTimestamp(livePayload)}</small>
+                    <button
+                      type="button"
+                      onClick={() => updateRoute(route.id, { paused: !route.paused })}
+                    >
+                      {route.paused ? 'Resume' : 'Pause'}
+                    </button>
+                    <button type="button" onClick={() => removeRoute(route.id)}>
+                      Delete
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
 
         <p className="alert-preview-disclaimer">
-          Conceptual UI only. Watchlist changes stay in this browser session; no
-          Telegram connection, alert transmission, live market data, or trading
-          is active.
+          Live routes use Binance depth and Uniswap V3 estimates; stale or unavailable quotes are never threshold matches.
+          Notifications are sent through the configured backend Telegram bot only.
         </p>
       </div>
     </section>
   );
+}
+
+function isPayloadStale(payload?: LiveArbitragePayload) {
+  if (!payload) return true;
+  const binanceAge = Date.now() - new Date(payload.timestamps.binanceDepth).getTime();
+  const dexAge = Date.now() - new Date(payload.timestamps.dexPool).getTime();
+  return !Number.isFinite(binanceAge) || !Number.isFinite(dexAge) ||
+    binanceAge > 120000 || dexAge > 300000;
 }

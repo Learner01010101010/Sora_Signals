@@ -34,9 +34,15 @@ const DIRECTION_OPTIONS: readonly { label: string; value: DirectionFilter }[] = 
 
 interface OpportunityScannerProps {
   onLoadIntoCalculator: (opportunity: DemoOpportunity, notionalUsd: TradeSizeUsd) => void;
+  onSaveOpportunity: (opportunity: DemoOpportunity, notionalUsd: TradeSizeUsd) => void;
+  savedOpportunityIds: string[];
 }
 
-export function OpportunityScanner({ onLoadIntoCalculator }: OpportunityScannerProps) {
+export function OpportunityScanner({
+  onLoadIntoCalculator,
+  onSaveOpportunity,
+  savedOpportunityIds,
+}: OpportunityScannerProps) {
   const { ref, isVisible } = useInView<HTMLElement>();
   const [searchQuery, setSearchQuery] = useState('');
   const [directionFilter, setDirectionFilter] = useState<DirectionFilter>('ALL');
@@ -336,6 +342,13 @@ export function OpportunityScanner({ onLoadIntoCalculator }: OpportunityScannerP
                           key={opp.id}
                           className="scanner-row"
                           data-selected={isSelected}
+                          tabIndex={0}
+                          onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                              event.preventDefault();
+                              setSelectedOppId(opp.id);
+                            }
+                          }}
                           onClick={() => setSelectedOppId(opp.id)}
                         >
                           <td>
@@ -406,6 +419,8 @@ export function OpportunityScanner({ onLoadIntoCalculator }: OpportunityScannerP
               metrics={selectedEntry?.metrics ?? null}
               notionalUsd={notionalUsd}
               onLoadIntoCalculator={(opp) => onLoadIntoCalculator(opp, notionalUsd)}
+              onSaveOpportunity={(opp) => onSaveOpportunity(opp, notionalUsd)}
+              isSaved={selectedEntry ? savedOpportunityIds.includes(selectedEntry.opp.id) : false}
             />
           </div>
         </div>

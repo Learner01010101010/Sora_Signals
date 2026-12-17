@@ -1,0 +1,137 @@
+.dex-market-section {
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+.dex-market-terminal {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.dex-market-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+}
+
+.dex-market-header h2 {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.dex-market-state {
+  color: #65b891;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.dex-market-state.is-stale {
+  color: var(--accent-coral);
+}
+
+.dex-market-status {
+  margin: 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.dex-market-status--error,
+.dex-market-status--warning {
+  color: var(--accent-coral);
+}
+
+.dex-market-content {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) 1.5fr;
+  gap: 1rem;
+  padding: 1.15rem;
+}
+
+.dex-market-price {
+  display: grid;
+  align-content: center;
+  gap: 0.3rem;
+  min-height: 120px;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.dex-market-price span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.dex-market-price strong {
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+
+.dex-market-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin: 0;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.dex-market-stats div {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem;
+  background: var(--bg-surface);
+  min-width: 0;
+}
+
+.dex-market-stats dt {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.dex-market-stats dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.dex-market-source {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .dex-market-content {
+    grid-template-columns: 1fr;
+  }
+
+  .dex-market-price {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .dex-market-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .dex-market-stats {
+    grid-template-columns: 1fr;
+  }
+}

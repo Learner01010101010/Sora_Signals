@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useInView } from '../hooks/useInView';
+import { getApiUrl } from '../utils/api';
 import { ArrowRightIcon } from './Icons';
 import './SoraPilotSection.css';
 
@@ -58,10 +59,14 @@ export function SoraPilotSection() {
     }));
 
     try {
-      const response = await fetch('http://localhost:3001/api/chat', {
+      const response = await fetch(getApiUrl('/api/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, history }),
+        body: JSON.stringify({
+          message,
+          history,
+          savedRoutes: JSON.parse(localStorage.getItem('sorasignals.savedRoutes') || '[]'),
+        }),
       });
 
       let payload: unknown;
@@ -93,7 +98,7 @@ export function SoraPilotSection() {
     } catch (requestError) {
       setError(
         requestError instanceof TypeError
-          ? 'Could not reach SoraPilot. Check that the backend is running on port 3001.'
+          ? 'Could not reach SoraPilot. Check the backend URL and ensure the backend is running.'
           : requestError instanceof Error
             ? requestError.message
             : 'SoraPilot could not respond. Please try again.',
@@ -130,9 +135,9 @@ export function SoraPilotSection() {
 
           <div className="sorapilot-backend-notice">
             <strong>Gemini via the local backend:</strong> Responses use the
-            server-side Gemini API key in <code>backend/.env</code>. No live
-            market feed is connected, and this UI does not reproduce the
-            production SoraSignals assistant.
+            server-side Gemini API key in <code>backend/.env</code>. Market
+            questions may use verified Binance, Uniswap V3 and arbitrage
+            snapshots from the backend; stale or unavailable data is identified.
           </div>
 
           <div
